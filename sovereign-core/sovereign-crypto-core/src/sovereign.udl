@@ -1,0 +1,56 @@
+// Cleartext message metadata + content (Layer 5 contract).
+dictionary MessagePayload {
+    string sender;
+    string recipient;
+    string timestamp;
+    string content;
+};
+
+// AEAD package + PQ ciphertext bundle (Layer 5 contract).
+dictionary EncryptedBlob {
+    sequence<u8> ciphertext;
+    sequence<u8> nonce;
+    sequence<u8> mac_tag;
+    sequence<u8> pq_ciphertext;
+};
+
+// Master identity container: classical + PQ key material as opaque bytes.
+dictionary UserIdentity {
+    sequence<u8> ed25519_public_key;
+    sequence<u8> ed25519_private_key;
+    sequence<u8> pq_public_key;
+    sequence<u8> pq_private_key;
+};
+
+// Shared error surface for panic-safe FFI.
+[Error]
+enum SovereignError {
+    "InvalidInput",
+    "CryptoFailure",
+};
+
+interface RatchetSession {
+    [Throws=SovereignError]
+    constructor(sequence<u8> shared_secret);
+    [Throws=SovereignError]
+    sequence<u8> derive_next_message_key();
+};
+
+namespace sovereign {
+    [Throws=SovereignError]
+    UserIdentity generate_identity();
+
+    [Throws=SovereignError]
+    EncryptedBlob encrypt_message(
+        MessagePayload payload,
+        sequence<u8> shared_secret,
+        sequence<u8> recipient_pq_public_key
+    );
+
+    [Throws=SovereignError]
+    MessagePayload decrypt_message(
+        EncryptedBlob blob,
+        sequence<u8> shared_secret,
+        sequence<u8> recipient_pq_private_key
+    );
+};
