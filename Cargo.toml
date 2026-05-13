@@ -1,11 +1,20 @@
-# Cargo.toml (root)
-[workspace]
-members = [
-    "sovereign-core",
-    "sovereign-ffi",
-    "sovereign-transport",
-    "sovereign-relay",
-    "sovereign-hsm",
-    "sovereign-storage",
-]
-resolver = "2"
+[package]
+name = "sovereign_hardware"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rusqlite = { version = "0.31.0", features = ["bundled-sqlcipher"] }
+zeroize = { version = "1.7.0", features = ["zeroize_derive"] }
+uniffi = { version = "0.27", features = ["cli"] }
+
+[build-dependencies]
+uniffi = { version = "0.27", features = ["build"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21.1"
+
+# Tells Cargo to look for our root file in the current folder instead of requiring a 'src' folder
+[lib]
+path = "lib.rs"
+crate-type = ["cdylib", "lib"]

@@ -1,0 +1,6 @@
+namespace hardware {
+    u64 execute_panic_protocol();
+    boolean store_key_in_hsm(string key_id, sequence<u8> private_key_bytes);
+    sequence<u8> retrieve_key_from_hsm(string key_id);
+    void zeroize_buffer(sequence<u8> buffer);
+};
