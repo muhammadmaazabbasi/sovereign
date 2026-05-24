@@ -1,0 +1,18 @@
+[package]
+name = "sovereign-storage"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# SECURITY: SQLite with bundled amalgamation (no external sqlite3 required)
+# Version pinned to 0.29 to match the version used by arti-client (tor-dirmgr)
+# to avoid a duplicate native link conflict on libsqlite3.
+rusqlite = { version = "0.29", features = ["bundled"] }
+# UUID generation for blob IDs
+uuid = { version = "1", features = ["v4"] }
+# Memory zeroization for session key material
+zeroize = { version = "1.7", features = ["derive"] }
+# Error types
+thiserror = "1"
+# Secure random bytes for wipe pass
+rand = "0.8"

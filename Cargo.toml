@@ -1,11 +1,10 @@
-# Cargo.toml (root)
 [workspace]
 members = [
     "sovereign-core",
     "sovereign-ffi",
     "sovereign-transport",
-    "sovereign-relay",
     "sovereign-hsm",
     "sovereign-storage",
+    "sovereign-relay"
 ]
 resolver = "2"

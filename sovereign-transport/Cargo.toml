@@ -1,0 +1,18 @@
+[package]
+name = "sovereign-transport"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Async HTTP client for sending blobs over Tor SOCKS5 proxy or direct
+# Using reqwest with SOCKS5 support instead of arti-client to avoid
+# transitive dependency conflicts in the workspace
+reqwest = { version = "0.11", features = ["socks", "json", "blocking"] }
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+tokio-util = "0.7"
+# Structured error types
+thiserror = "1"
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

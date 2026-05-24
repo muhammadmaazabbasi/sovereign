@@ -1,0 +1,26 @@
+[package]
+name = "sovereign-ffi"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+default = ["real-kyber"]
+real-kyber = ["sovereign-core/real-kyber"]
+
+[dependencies]
+sovereign-core = { path = "../sovereign-core", default-features = false }
+sovereign-hsm = { path = "../sovereign-hsm" }
+sovereign-storage = { path = "../sovereign-storage" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+# Base64 encoding for passing binary data across the FFI string boundary
+base64 = "0.21"
+# Structured error types
+thiserror = "1"
+# JNI for Android communication
+jni = "0.21"
+
+[lib]
+# cdylib = shared library loaded by React Native
+# staticlib = for linking into the mobile binary
+crate-type = ["cdylib", "staticlib"]
